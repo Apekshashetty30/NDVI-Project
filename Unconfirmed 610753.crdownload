@@ -1,0 +1,58 @@
+const canvas = document.getElementById("ndviCanvas");
+const ctx = canvas.getContext("2d");
+const details = document.getElementById("details");
+const yearSelect = document.getElementById("yearSelect");
+const canvasContainer = document.querySelector(".canvas-container");
+
+// Function to load the image
+function loadNDVIImage(imageSrc) {
+  const img = new Image();
+  img.src = imageSrc;
+  img.onload = () => {
+    canvas.width = img.width;
+    canvas.height = img.height;
+    ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear the canvas before drawing
+    ctx.drawImage(img, 0, 0);
+    canvasContainer.style.display = "block"; // Show the canvas after the image is loaded
+  };
+}
+
+// Load the selected image when a year is chosen
+yearSelect.addEventListener("change", () => {
+  const selectedYear = yearSelect.value;
+  if (selectedYear) {
+    loadNDVIImage(selectedYear);
+  }
+});
+
+// NDVI range categories
+function getNDVICategory(ndvi) {
+  if (ndvi < 0) return { type: "Dead plant or object", description: "Barren" };
+  if (ndvi >= 0 && ndvi < 0.3) return { type: "Unhealthy plant", description: "Sparse" };
+  if (ndvi >= 0.3 && ndvi < 0.6) return { type: "Moderately healthy plant", description: "Moderate" };
+  if (ndvi >= 0.6) return { type: "Very healthy plant", description: "Dense" };
+}
+
+// Get NDVI value from pixel RGB
+function calculateNDVI(r, g, b) {
+  return (g - r) / (g + r + 0.001); // Add 0.001 to avoid division by zero
+}
+
+// Mouse move event listener to show pixel data
+canvas.addEventListener("mousemove", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  const x = Math.floor(event.clientX - rect.left);
+  const y = Math.floor(event.clientY - rect.top);
+
+  const pixelData = ctx.getImageData(x, y, 1, 1).data;
+  const r = pixelData[0];
+  const g = pixelData[1];
+  const b = pixelData[2];
+
+  const ndvi = calculateNDVI(r, g, b).toFixed(2);
+  const category = getNDVICategory(ndvi);
+
+  details.innerHTML = `Position: (${x}, ${y}) | NDVI: ${ndvi} | Type: ${category.type} (${category.description})`;
+});
+
+

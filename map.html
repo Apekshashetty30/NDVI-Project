@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDVI Viewer</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #bccfbf;
+    }
+    h1 {
+      text-align: center;
+      color: #0a1c0b;
+      margin-top: 20px;
+    }
+
+    /* Info Box */
+    .info {
+      text-align: center;
+      font-size: 18px;
+      background: #ccddb4;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      width: 80%;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .info p {
+      margin: 10px 0;
+      color: #000000;
+    }
+
+    /* Dropdown Menu */
+    select {
+      display: block;
+      margin: 20px auto;
+      font-size: 16px;
+      padding: 8px 15px;
+      background-color: #ffffff;
+      border: 2px solid #0a1c0b;
+      border-radius: 5px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      color: #0a1c0b;
+      cursor: pointer;
+    }
+    select:hover {
+      background-color: #f1f1f1;
+    }
+
+    /* Canvas */
+    .canvas-container {
+      display: none; /* Initially hidden */
+      text-align: center;
+    }
+    canvas {
+      border: 1px solid #0a1c0b;
+      display: inline-block;
+      margin: 20px auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      cursor: zoom-in;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #518353;
+      color: white;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>NDVI Viewer</h1>
+  <div class="info">
+    <p>Select a year to view NDVI values and vegetation status of Dakshina Kannada district.</p>
+    <select id="yearSelect">
+      <option value="" selected disabled>Choose a year</option>
+      <option value="2013_ndvi.png">2013</option>
+      <option value="2018_ndvi.png">2018</option>
+      <option value="2023_ndvi.png">2023</option>
+    </select>
+    <p id="details">Hover over the image to get pixel information.</p>
+  </div>
+  <div class="canvas-container">
+    <canvas id="ndviCanvas"></canvas>
+  </div>
+  <footer>NDVI Pixel Viewer &copy; 2024</footer>
+  <script src="map.js"></script>
+</body>
+</html>
